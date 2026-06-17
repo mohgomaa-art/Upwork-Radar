@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg-void: #0a0b0f;
+  --color-bg-surface: #111318;
+  --color-bg-raised: #1a1d26;
+  --color-bg-panel: #0e1016;
+  --color-border-dim: #1e2130;
+  --color-border-lit: #2d3348;
+  --color-border-select: #3b6fe8;
+  
+  --color-tier-1: #f0c040;
+  --color-tier-2: #34d37a;
+  --color-tier-3: #4c9cf7;
+  --color-tier-4: #8b90a0;
+  --color-tier-5: #3f4555;
+  --color-tier-6: #e85b5b;
+
+  --color-verified: #4c9cf7;
+  --color-budget: #34d37a;
+
+  --color-text-primary: #eef0f6;
+  --color-text-secondary: #8b90a0;
+  --color-text-dim: #4a4f5e;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dim);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-lit);
+}
+
+/* Radar pulse keyframes */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(76, 156, 247, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    box-shadow: 0 0 0 8px rgba(76, 156, 247, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(76, 156, 247, 0);
+  }
+}
+
+.radar-glow {
+  animation: radar-pulse 3s infinite ease-in-out;
+}
+
+/* Spin animation for manual scan radar */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 6s infinite linear;
+}
